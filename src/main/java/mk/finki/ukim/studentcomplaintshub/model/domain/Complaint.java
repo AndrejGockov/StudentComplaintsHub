@@ -9,6 +9,7 @@ import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
 
 import java.time.LocalDateTime;
 
+@Data
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor

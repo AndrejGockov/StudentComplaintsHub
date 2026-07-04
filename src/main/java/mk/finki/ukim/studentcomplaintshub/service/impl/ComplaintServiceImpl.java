@@ -10,6 +10,8 @@ import mk.finki.ukim.studentcomplaintshub.repository.ComplaintRepository;
 import mk.finki.ukim.studentcomplaintshub.service.ComplaintService;
 import mk.finki.ukim.studentcomplaintshub.service.UserService;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -22,7 +24,7 @@ public class ComplaintServiceImpl implements ComplaintService {
     private final UserService userService;
 
     @Override
-    public List<Complaint> findAll() {
+    public List<Complaint> listAll() {
         return complaintRepository.findAll();
     }
 
@@ -41,6 +43,13 @@ public class ComplaintServiceImpl implements ComplaintService {
     }
 
     @Override
+    public Complaint updateStatus(Long id, ComplaintStatus complaintStatus) {
+        Complaint complaint = findById(id);
+        complaint.setComplaintStatus(complaintStatus);
+        return complaintRepository.save(complaint);
+    }
+
+    @Override
     public Complaint deleteById(Long id) {
         Complaint complaint = findById(id);
         complaintRepository.delete(complaint);
@@ -48,7 +57,11 @@ public class ComplaintServiceImpl implements ComplaintService {
     }
 
     @Override
-    public Page<Complaint> findPage(int pageNumber, int pageSize) {
-        return null;
+    public Page<Complaint> findPage(String title, String description, LocalDateTime createdAt, ComplaintType complaintType, ComplaintStatus complaintStatus, int pageNumber, int pageSize) {
+        Specification<Complaint>specification = Specification.allOf(
+
+        );
+
+        return complaintRepository.findAll(specification, PageRequest.of(pageNumber, pageSize));
     }
 }

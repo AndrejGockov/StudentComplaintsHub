@@ -1,9 +1,9 @@
 package mk.finki.ukim.studentcomplaintshub.repository;
 
 import mk.finki.ukim.studentcomplaintshub.model.domain.Complaint;
-import org.springframework.data.jpa.repository.JpaRepository;
+import mk.finki.ukim.studentcomplaintshub.repository.specifications.JpaSpecificationRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ComplaintRepository extends JpaRepository<Complaint, Long> {
+public interface ComplaintRepository extends JpaSpecificationRepository<Complaint, Long> {
 }
