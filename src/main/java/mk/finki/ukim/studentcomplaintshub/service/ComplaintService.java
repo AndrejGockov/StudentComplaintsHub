@@ -10,11 +10,11 @@ import java.util.Optional;
 public interface ComplaintService {
     List<Complaint> findAll();
 
-    Optional<Complaint> findById(Long id);
+    Complaint findById(Long id);
 
     Complaint create(String title, String description, ComplaintType complaintType, Long userId);
 
-    Optional<Complaint> deleteById(Long id);
+    Complaint deleteById(Long id);
 
     Page<Complaint> findPage(int pageNumber, int pageSize);
 }

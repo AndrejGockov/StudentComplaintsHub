@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Response extends BaseEntity {
-    private String response;
+    private String description;
 
     @OneToOne
 //    @JoinColumn(name = "complaint_id", nullable = false, unique = true)
