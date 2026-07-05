@@ -6,6 +6,7 @@ import mk.finki.ukim.studentcomplaintshub.model.enums.Role;
 import mk.finki.ukim.studentcomplaintshub.model.exceptions.*;
 import mk.finki.ukim.studentcomplaintshub.repository.UserRepository;
 import mk.finki.ukim.studentcomplaintshub.service.UserService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public List<User> findAll() {
@@ -51,7 +53,7 @@ public class UserServiceImpl implements UserService {
             throw new PasswordsDoNotMatchException();
         }
 
-        User user = new User(firstName, lastName, email, password, role);
+        User user = new User(firstName, lastName, email, passwordEncoder.encode(password), role);
 
         return userRepository.save(user);
     }
