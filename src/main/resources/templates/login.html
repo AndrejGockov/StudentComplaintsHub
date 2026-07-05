@@ -1,1 +1,33 @@
-<p>login</p>
+<div xmlns:th="http://www.thymeleaf.org">
+    <div class="container min-vh-100 d-flex justify-content-center align-items-center py-5 px-3">
+
+        <div class="card shadow-sm p-4 w-100" style="max-width: 480px; border-radius: 12px;">
+            <form class="form-signin" method="post" th:action="@{/login}">
+
+                <h2 class="form-signin-heading text-center mb-4 font-weight-normal">Sign in</h2>
+
+                <div class="form-group mb-3">
+                    <label for="email" class="form-label font-weight-bold text-dark mb-1" style="font-size: 0.95rem;">Email</label>
+                    <input type="text" id="email" name="email" class="form-control" placeholder="Email" autofocus="">
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="password" class="form-label font-weight-bold text-dark mb-1" style="font-size: 0.95rem;">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Password">
+                </div>
+
+                <th:block th:if="${error != null}">
+                    <div th:text="${error}" class="alert alert-danger py-2 text-center mb-3 small" role="alert"></div>
+                </th:block>
+
+                <button id="submit" class="btn btn-lg btn-primary btn-block w-100 mb-4" type="submit">Sign in</button>
+            </form>
+
+            <p class="text-center mt-2 mb-0 text-muted">
+                Don't have an account? <a href="/register" class="text-primary font-weight-bold">Register</a>
+            </p>
+
+        </div>
+
+    </div>
+</div>

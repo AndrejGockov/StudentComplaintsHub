@@ -12,5 +12,5 @@ public interface UserService {
 
     User register(String firstName, String lastName, String email, String password, String repeatPassword, Role role);
 
-//    User login(String email, String password);
+    User login(String email, String password);
 }

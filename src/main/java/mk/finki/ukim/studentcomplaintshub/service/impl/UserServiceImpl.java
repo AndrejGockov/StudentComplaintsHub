@@ -3,10 +3,7 @@ package mk.finki.ukim.studentcomplaintshub.service.impl;
 import lombok.AllArgsConstructor;
 import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.Role;
-import mk.finki.ukim.studentcomplaintshub.model.exceptions.EmailsAlreadyExistsException;
-import mk.finki.ukim.studentcomplaintshub.model.exceptions.InvalidArgumentsException;
-import mk.finki.ukim.studentcomplaintshub.model.exceptions.PasswordsDoNotMatchException;
-import mk.finki.ukim.studentcomplaintshub.model.exceptions.UserNotFoundByIdException;
+import mk.finki.ukim.studentcomplaintshub.model.exceptions.*;
 import mk.finki.ukim.studentcomplaintshub.repository.UserRepository;
 import mk.finki.ukim.studentcomplaintshub.service.UserService;
 import org.springframework.stereotype.Service;
@@ -46,7 +43,7 @@ public class UserServiceImpl implements UserService {
             throw new InvalidArgumentsException();
         }
 
-        if(userRepository.findByEmail(email) != null) {
+        if(userRepository.findByEmail(email).isPresent()) {
             throw new EmailsAlreadyExistsException(email);
         }
 
@@ -57,5 +54,19 @@ public class UserServiceImpl implements UserService {
         User user = new User(firstName, lastName, email, password, role);
 
         return userRepository.save(user);
+    }
+
+    @Override
+    public User login(String email, String password) {
+        if(email == null
+                || password == null
+                || email.isEmpty()
+                || password.isEmpty()) {
+            throw new InvalidArgumentsException();
+        }
+
+        return userRepository
+                .findByEmailAndPassword(email, password)
+                .orElseThrow(InvalidUserCredentialsException::new);
     }
 }
