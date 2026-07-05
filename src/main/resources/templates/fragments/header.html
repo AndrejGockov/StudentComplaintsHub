@@ -1,3 +1,66 @@
-<header>
-    <p>Header</p>
-</header>
+<div th:fragment="header" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold text-uppercase tracking-wider me-4 text-white" th:href="@{/}">
+                Student<span class="text-primary">Complaints</span>Hub
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <div class="d-flex flex-column flex-lg-row w-100 justify-content-between align-items-center align-items-lg-center text-center text-lg-start">
+
+                    <ul class="navbar-nav mb-0 flex-column flex-lg-row">
+                        <li class="nav-item" sec:authorize="hasRole('Student')">
+                            <a class="nav-link py-2 text-white" th:href="@{/complaints/new}">New Complaint</a>
+                        </li>
+                        <li class="nav-item" sec:authorize="hasRole('Student')">
+                            <a class="nav-link py-2 text-white" th:href="@{/complaints/my}">My Complaints</a>
+                        </li>
+
+                        <li class="nav-item" sec:authorize="hasAnyRole('Professor', 'Admin')">
+                            <a class="nav-link py-2 text-white" th:href="@{/complaints}">Complaints</a>
+                        </li>
+                        <li class="nav-item" sec:authorize="hasAnyRole('Professor', 'Admin')">
+                            <a class="nav-link py-2 text-white" th:href="@{/responses}">Responses</a>
+                        </li>
+                    </ul>
+
+                    <hr class="d-lg-none text-white-50 w-75 my-3">
+
+                    <div class="navbar-nav align-items-center justify-content-center flex-column flex-lg-row">
+
+                        <div class="d-flex flex-column flex-lg-row align-items-center" sec:authorize="isAuthenticated()">
+                            <span class="navbar-text text-white fw-bold py-2 px-3 my-1 my-lg-0" sec:authentication="name">
+                                user@example.com
+                            </span>
+                            <form th:action="@{/logout}" method="post" class="m-0 my-1 my-lg-0">
+                                <button type="submit" class="btn btn-link nav-link text-white text-decoration-none py-2 px-3 m-0">
+                                    Log out
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="d-flex flex-column flex-lg-row align-items-center" sec:authorize="isAnonymous()">
+                            <a class="nav-link text-white py-2 px-3 my-1 my-lg-0" th:href="@{/login}">
+                                Log in
+                            </a>
+                            <a class="nav-link text-white py-2 px-3 my-1 my-lg-0" th:href="@{/register}">
+                                Register
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+</div>
