@@ -59,7 +59,6 @@ public class ComplaintServiceImpl implements ComplaintService {
     @Override
     public Page<Complaint> findPage(String title, String description, LocalDateTime createdAt, ComplaintType complaintType, ComplaintStatus complaintStatus, int pageNumber, int pageSize) {
         Specification<Complaint>specification = Specification.allOf(
-
         );
 
         return complaintRepository.findAll(specification, PageRequest.of(pageNumber, pageSize));

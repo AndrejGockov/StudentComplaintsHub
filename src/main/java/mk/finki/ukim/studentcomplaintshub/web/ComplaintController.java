@@ -11,9 +11,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping({"/complaints"})
 public class ComplaintController {
 
+    @GetMapping
+    public String listAllComplaints(Model model) {
+        return "master-template";
+    }
+
     @PostMapping
     public String create() {
         return "redirect:/";
+    }
+
+    // When a teacher/admin responds to a students complaints
+    @PostMapping("/respond/{id}")
+    public String respond(@PathVariable Long id) {
+        return "redirect:/complaints";
     }
 
     @PostMapping("/delete/{id}")
