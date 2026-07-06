@@ -8,6 +8,7 @@ import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -41,5 +42,6 @@ public class Complaint extends BaseEntity{
         this.complaintType = complaintType;
         this.complaintStatus = complaintStatus;
         this.user = user;
+        responses = new ArrayList<>();
     }
 }

@@ -17,14 +17,14 @@
 
                     <ul class="navbar-nav mb-0 flex-column flex-lg-row">
                         <li class="nav-item" sec:authorize="hasRole('Student')">
-                            <a class="nav-link py-2 text-white" th:href="@{/complaints/new}">New Complaint</a>
+                            <a class="nav-link py-2 text-white" th:href="@{/complaints/new-complaint}">New Complaint</a>
                         </li>
                         <li class="nav-item" sec:authorize="hasRole('Student')">
-                            <a class="nav-link py-2 text-white" th:href="@{/complaints/my}">My Complaints</a>
+                            <a class="nav-link py-2 text-white" th:href="@{/complaints/my-complaints}">My Complaints</a>
                         </li>
 
                         <li class="nav-item" sec:authorize="hasAnyRole('Professor', 'Admin')">
-                            <a class="nav-link py-2 text-white" th:href="@{/complaints}">Complaints</a>
+                            <a class="nav-link py-2 text-white" th:href="@{/complaints/all}">Complaints</a>
                         </li>
                         <li class="nav-item" sec:authorize="hasAnyRole('Professor', 'Admin')">
                             <a class="nav-link py-2 text-white" th:href="@{/responses}">Responses</a>

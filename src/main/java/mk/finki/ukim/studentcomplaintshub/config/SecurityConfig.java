@@ -11,6 +11,7 @@ import mk.finki.ukim.studentcomplaintshub.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
@@ -51,8 +52,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests((requests) -> requests
                         .requestMatchers("/", "/home", "/assets/**", "/css/**", "/js/**", "/webjars/**", "/register")
                         .permitAll()
-                        .requestMatchers("/complaints/new", "/complaints/my").hasRole("STUDENT")
-                        .requestMatchers("/complaints", "/responses").hasAnyRole("PROFESSOR", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/complaints").hasRole("Student")
+                        .requestMatchers("/complaints/new-complaint", "/complaints/my").hasRole("Student")
+                        .requestMatchers(HttpMethod.GET, "/complaints").hasAnyRole("Professor", "Admin")
+                        .requestMatchers("/responses").hasAnyRole("Professor", "Admin")
                         .anyRequest()
                         .authenticated()
                 )
