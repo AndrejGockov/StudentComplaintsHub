@@ -8,6 +8,7 @@ import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Entity
@@ -29,4 +30,16 @@ public class Complaint extends BaseEntity{
     @ManyToOne
 //    @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @OneToMany(mappedBy = "complaint")
+    List<Response> responses;
+
+    public Complaint(String title, String description, LocalDateTime createdAt, ComplaintType complaintType, ComplaintStatus complaintStatus, User user) {
+        this.title = title;
+        this.description = description;
+        this.createdAt = createdAt;
+        this.complaintType = complaintType;
+        this.complaintStatus = complaintStatus;
+        this.user = user;
+    }
 }
