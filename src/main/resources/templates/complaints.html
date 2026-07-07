@@ -1,5 +1,5 @@
 <div xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-
+    <!--Title-->
     <div>
         <h1>Complaints</h1>
         <a th:href="@{/complaints/new-complaint}"
@@ -7,7 +7,52 @@
            class="btn btn-primary">New Complaint</a>
     </div>
 
-    <div>
+    <form id="filter-form">
+        <label for="title">Title</label>
+        <input id="title" type="text" name="title"/>
 
+        <label for="description">Description</label>
+        <input id="description" type="text" name="description"/>
+
+        <label for="createdAt">Created On</label>
+        <input id="createdAt" type="date" name="createdAt"/>
+
+        <label for="complaintType">Complaint Type</label>
+        <select id="complaintType" name="complaintType">
+            <option value="">All</option>
+            <option th:each="complaintType : ${complaintTypes}"
+                    th:value="${complaintType}"
+                    th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaintType.name(), '_', ' ')))}">
+                [industry]
+            </option>
+        </select>
+
+        <label for="complaintStatus">Status</label>
+        <select id="complaintStatus" name="complaintStatus">
+            <option value="">All</option>
+            <option th:each="complaintStatus : ${complaintStatuses}"
+                    th:value="${complaintStatus}"
+                    th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaintStatus.name(), '_', ' ')))}">
+                [industry]
+            </option>
+        </select>
+
+        <button id="filter" type="submit">Filter</button>
+    </form>
+
+
+    <div th:each="complaint : ${complaints}">
+        <p th:text="${complaint.title}"></p>
+        <p th:text="${complaint.description}"></p>
+        <p th:text="${complaint.createdAt}"></p>
+        <p th:text="${complaint.complaintType}"></p>
+        <p th:text="${complaint.complaintStatus}"></p>
+
+        <div sec:authorize="hasAnyRole('Professor', 'Admin')">
+            <p th:text="${'------------------------' + complaint.user.getUsername()}"></p>
+            <p th:text="${complaint.user.email}"></p>
+        </div>
     </div>
+
+    <section th:replace="fragments/paging :: pageSection(${complaints})"></section>
 </div>
