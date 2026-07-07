@@ -6,12 +6,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.ui.Model;
 
 @Controller
-@RequestMapping(path = {"/home", "/"})
+@RequestMapping("/")
 public class HomeController {
     @GetMapping
     public String home(Model model){
-        model.addAttribute("bodyContent", "index");
-        return "master-template";
+        return "redirect:/complaints";
     }
 
     @GetMapping("/access_denied")
