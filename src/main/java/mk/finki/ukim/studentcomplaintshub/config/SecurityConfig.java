@@ -44,17 +44,19 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .headers((headers) -> headers
                         .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin)
                 )
                 .authorizeHttpRequests((requests) -> requests
-                        .requestMatchers("/", "/home", "/assets/**", "/css/**", "/js/**", "/webjars/**", "/register")
+                        .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/webjars/**")
                         .permitAll()
+                        .requestMatchers("/admin/**").hasRole("Admin")
                         .requestMatchers(HttpMethod.POST, "/complaints").hasRole("Student")
+                        .requestMatchers(HttpMethod.POST, "/complaints/respond/**").hasAnyRole("Professor", "Admin")
                         .requestMatchers("/complaints/new-complaint", "/complaints/my").hasRole("Student")
-                        .requestMatchers(HttpMethod.GET, "/complaints").hasAnyRole("Professor", "Admin")
                         .requestMatchers("/responses").hasAnyRole("Professor", "Admin")
                         .anyRequest()
                         .authenticated()
@@ -66,14 +68,14 @@ public class SecurityConfig {
                         .passwordParameter("password")
                         .permitAll()
                         .failureUrl("/login?error=BadCredentials")
-                        .defaultSuccessUrl("/", true)
+                        .defaultSuccessUrl("/complaints", true)
                 )
                 .logout((logout) -> logout
                         .logoutUrl("/logout")
                         .clearAuthentication(true)
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
-                        .logoutSuccessUrl("/login")
+                        .logoutSuccessUrl("/complaints")
                 )
                 .exceptionHandling((ex) -> ex
                         .accessDeniedPage("/access_denied")

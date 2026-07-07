@@ -1,0 +1,13 @@
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <div>
+        <h1>Complaints</h1>
+        <a th:href="@{/complaints/new-complaint}"
+           sec:authorize="hasRole('Student')"
+           class="btn btn-primary">New Complaint</a>
+    </div>
+
+    <div>
+
+    </div>
+</div>
