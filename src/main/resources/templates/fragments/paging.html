@@ -1,22 +1,24 @@
 <div th:fragment="pageSection(page)">
-    <div class="row">
-        <div class="col-8">
-            <nav aria-label="Page navigation">
-                <ul class="pagination">
+    <div class="row g-3 align-items-center justify-content-between">
+        <div class="col-12 col-md-auto d-flex justify-content-center">
+            <nav aria-label="Page navigation" class="overflow-auto">
+                <ul class="pagination pagination-sm mb-0 flex-wrap justify-content-center">
                     <li class="cursor-pointer page-item" th:classappend="${page.isFirst()} ? 'disabled' : ''">
                         <a class="page-link" href="#" onClick="updateQueryStringParameter('pageNum', 1)">First</a>
                     </li>
                     <li class="page-item" th:classappend="${page.hasPrevious()} ? '': 'disabled'">
                         <a class="page-link" href="#"
                            onClick="updateQueryStringParameter('pageNum', this.getAttribute('page-number'))"
-                           th:page-number="${page.number}">Previous</a>
+                           th:page-number="${page.number}">Prev</a>
                     </li>
-                    <li th:each="pageNum : ${#numbers.sequence(T(java.lang.Math).max(1,page.number-5), (page.totalPages == 0? 1: T(java.lang.Math).min(page.totalPages,page.number+5)))}"
+
+                    <li th:each="pageNum : ${#numbers.sequence(T(java.lang.Math).max(1,page.number-2), (page.totalPages == 0? 1: T(java.lang.Math).min(page.totalPages,page.number+2)))}"
                         th:class="${page.number+1 == pageNum} ? 'page-item active' : 'page-item'">
                         <a class="page-link" href="#"
                            onClick="updateQueryStringParameter('pageNum', this.getAttribute('page-number'))"
                            th:page-number="${pageNum}" th:text="${pageNum}"></a>
                     </li>
+
                     <li class="page-item" th:classappend="${page.hasNext()} ? '': 'disabled'">
                         <a class="page-link" href="#"
                            onClick="updateQueryStringParameter('pageNum', this.getAttribute('page-number'))"
@@ -26,17 +28,16 @@
                         <a class="page-link" href="#"
                            onClick="updateQueryStringParameter('pageNum', this.getAttribute('page-number'))"
                            th:page-number="${page.totalPages}">Last</a>
-
                     </li>
                 </ul>
             </nav>
         </div>
 
-        <div class="col-4">
-            <div class="d-flex align-items-center mb-3">
-                <label for="results" class="mr-2 mb-0">Results by page: </label>
+        <div class="col-12 col-md-auto d-flex justify-content-center">
+            <div class="d-flex align-items-center justify-content-center small text-muted">
+                <label for="results" class="me-2 mb-0 text-nowrap">Show: </label>
 
-                <select id="results" class="form-control custom-select" style="max-width: 100px;"
+                <select id="results" class="form-select form-select-sm py-1" style="width: auto; min-width: 70px;"
                         onchange="updateQueryStringParameter('pageSize',this.value)">
                     <option value="10" th:selected="${page.size == 10}">10</option>
                     <option value="20" th:selected="${page.size == 20}">20</option>
@@ -44,11 +45,11 @@
                     <option value="100" th:selected="${page.size == 100}">100</option>
                     <option value="1000" th:selected="${page.size == 1000}">1000</option>
                 </select>
-                <span class="ms-1 me-1"> / Total: </span>
-                <b class="ms-1" th:text="${page.totalElements}"></b>
+                <span class="ms-2 text-nowrap">/ Total: <b class="text-dark ms-1" th:text="${page.totalElements}"></b></span>
             </div>
         </div>
     </div>
+
     <script th:inline="javascript">
         function updateQueryStringParameter(key, value) {
             var uri = window.location.href;
@@ -62,6 +63,4 @@
             window.location = uri;
         }
     </script>
-
-
 </div>
