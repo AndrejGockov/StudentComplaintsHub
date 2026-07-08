@@ -1,10 +1,12 @@
 <div xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
      class="container py-4 mx-auto" style="max-width: 1000px;">
 
+    <!-- Title -->
     <div class="d-flex flex-sm-row flex-column justify-content-between align-items-sm-center align-items-start gap-3 mb-4">
         <h1 class="h2 fw-bold text-dark mb-0">Responses</h1>
     </div>
 
+    <!-- Filter form -->
     <div class="card border-0 shadow-sm p-4 mb-4 bg-body-secondary">
         <form id="filter-form" class="row g-3 align-items-end">
 
@@ -45,13 +47,16 @@
         </form>
     </div>
 
+    <!-- Responses -->
     <div class="row g-4 mb-4">
         <div class="col-12" th:each="response : ${responses}">
 
-            <div class="card h-100 shadow-sm border border-secondary-subtle bg-white position-relative text-decoration-none"
-                 style="border-radius: 10px; transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;"
-                 onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 .5rem 1rem rgba(0,0,0,.15)'"
-                 onmouseout="this.style.transform='none'; this.style.boxShadow='0 .125rem .25rem rgba(0,0,0,.075)'">
+            <!-- Response box -->
+            <a th:href="@{'/complaints/' + ${response.complaint.id}}"
+               class="card h-100 shadow-sm border border-secondary-subtle bg-white position-relative text-decoration-none"
+               style="border-radius: 10px; transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;"
+               onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 .5rem 1rem rgba(0,0,0,.15)'"
+               onmouseout="this.style.transform='none'; this.style.boxShadow='0 .125rem .25rem rgba(0,0,0,.075)'">
 
                 <div class="card-body p-4">
 
@@ -103,11 +108,10 @@
                     </div>
 
                 </div>
-            </div>
-
-        </div>
+            </a> </div>
     </div>
 
+    <!-- Pagination -->
     <div class="row">
         <div class="col-12">
             <section th:replace="fragments/paging :: pageSection(${responses})"></section>
