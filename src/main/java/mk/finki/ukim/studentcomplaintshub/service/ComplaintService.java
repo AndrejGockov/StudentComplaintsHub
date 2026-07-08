@@ -26,5 +26,5 @@ public interface ComplaintService {
 
     Complaint deleteById(Long id);
 
-    Page<Complaint> findPage(String title, String description, LocalDateTime createdAt, ComplaintType complaintType, ComplaintStatus complaintStatus, User user, int pageNum, int pageSize);
+    Page<Complaint> findPage(String title, String description, ComplaintType complaintType, ComplaintStatus complaintStatus, User user, int pageNum, int pageSize);
 }

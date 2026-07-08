@@ -8,12 +8,14 @@ import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
 import mk.finki.ukim.studentcomplaintshub.model.enums.Role;
 import mk.finki.ukim.studentcomplaintshub.service.ComplaintService;
 import mk.finki.ukim.studentcomplaintshub.service.UserService;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @AllArgsConstructor
@@ -26,7 +28,6 @@ public class ComplaintController {
     @GetMapping
     public String listAll(@RequestParam(required = false) String title,
                           @RequestParam(required = false) String description,
-                          @RequestParam(required = false) LocalDateTime createdAt,
                           @RequestParam(required = false) ComplaintType complaintType,
                           @RequestParam(required = false) ComplaintStatus complaintStatus,
                           @RequestParam(defaultValue = "1") int pageNum,
@@ -34,7 +35,7 @@ public class ComplaintController {
                           @AuthenticationPrincipal User user,
                           Model model) {
         model.addAttribute("bodyContent", "complaints");
-        model.addAttribute("complaints", complaintService.findPage(title, description, createdAt, complaintType, complaintStatus, user, pageNum - 1, pageSize));
+        model.addAttribute("complaints", complaintService.findPage(title, description, complaintType, complaintStatus, user, pageNum - 1, pageSize));
         model.addAttribute("complaintTypes", ComplaintType.values());
         model.addAttribute("complaintStatuses", ComplaintStatus.values());
 

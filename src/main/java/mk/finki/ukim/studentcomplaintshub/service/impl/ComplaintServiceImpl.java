@@ -66,7 +66,7 @@ public class ComplaintServiceImpl implements ComplaintService {
     }
 
     @Override
-    public Page<Complaint> findPage(String title, String description, LocalDateTime createdAt, ComplaintType complaintType, ComplaintStatus complaintStatus, User user, int pageNum, int pageSize) {
+    public Page<Complaint> findPage(String title, String description, ComplaintType complaintType, ComplaintStatus complaintStatus, User user, int pageNum, int pageSize) {
         Specification<Complaint>specification;
 
 
@@ -74,7 +74,6 @@ public class ComplaintServiceImpl implements ComplaintService {
             specification= Specification.allOf(
                     filterContainsText(Complaint.class, "title", title),
                     filterContainsText(Complaint.class, "description", description),
-                    greaterThan(Complaint.class, "createdAt", createdAt),
                     filterEqualsV(Complaint.class, "complaintType", complaintType),
                     filterEqualsV(Complaint.class, "complaintStatus", complaintStatus),
                     filterEqualsV(Complaint.class, "user", user)
@@ -83,7 +82,7 @@ public class ComplaintServiceImpl implements ComplaintService {
             specification= Specification.allOf(
                     filterContainsText(Complaint.class, "title", title),
                     filterContainsText(Complaint.class, "description", description),
-                    greaterThan(Complaint.class, "createdAt", createdAt),
+                    filterContainsText(Complaint.class, "description", description),
                     filterEqualsV(Complaint.class, "complaintType", complaintType),
                     filterEqualsV(Complaint.class, "complaintStatus", complaintStatus)
             );
