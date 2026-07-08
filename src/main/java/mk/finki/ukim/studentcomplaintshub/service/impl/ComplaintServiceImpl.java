@@ -40,11 +40,6 @@ public class ComplaintServiceImpl implements ComplaintService {
     }
 
     @Override
-    public List<Complaint> findComplaintsByUserId(Long userId) {
-        return complaintRepository.findComplaintsByUserId(userId);
-    }
-
-    @Override
     public Complaint create(String title, String description, ComplaintType complaintType, Long userId) {
         User user = userService.findById(userId);
         Complaint complaint = new Complaint(title, description, LocalDateTime.now(), complaintType, ComplaintStatus.PENDING, user);

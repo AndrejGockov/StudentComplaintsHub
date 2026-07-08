@@ -18,8 +18,6 @@ public interface ComplaintService {
 
     Complaint findById(Long id);
 
-    List<Complaint> findComplaintsByUserId(Long userId);
-
     Complaint create(String title, String description, ComplaintType complaintType, Long userId);
 
     Complaint updateStatus(Long id, ComplaintStatus complaintStatus);
