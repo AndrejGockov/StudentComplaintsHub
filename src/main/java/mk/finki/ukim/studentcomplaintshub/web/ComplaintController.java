@@ -4,7 +4,9 @@ import lombok.AllArgsConstructor;
 import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
+import mk.finki.ukim.studentcomplaintshub.repository.ComplaintRepository;
 import mk.finki.ukim.studentcomplaintshub.service.ComplaintService;
+import mk.finki.ukim.studentcomplaintshub.service.ResponseService;
 import mk.finki.ukim.studentcomplaintshub.service.UserService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 public class ComplaintController {
     private final UserService userService;
     private final ComplaintService complaintService;
+    private final ResponseService responseService;
 
     @GetMapping
     public String listAll(@RequestParam(required = false) String title,
