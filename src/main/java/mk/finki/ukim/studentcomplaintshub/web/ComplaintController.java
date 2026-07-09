@@ -66,11 +66,4 @@ public class ComplaintController {
         System.out.println(complaintService.listAll());
         return "redirect:/complaints";
     }
-
-    @PreAuthorize("hasAnyRole('Professor', 'Admin')")
-    @PostMapping("/delete/{id}")
-    public String delete(@PathVariable Long id) {
-        complaintService.deleteById(id);
-        return "redirect:/complaints";
-    }
 }

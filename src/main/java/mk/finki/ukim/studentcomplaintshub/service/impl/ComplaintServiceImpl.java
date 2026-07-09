@@ -54,13 +54,6 @@ public class ComplaintServiceImpl implements ComplaintService {
     }
 
     @Override
-    public Complaint deleteById(Long id) {
-        Complaint complaint = findById(id);
-        complaintRepository.delete(complaint);
-        return complaint;
-    }
-
-    @Override
     public Page<Complaint> findPage(String title, String description, ComplaintType complaintType, ComplaintStatus complaintStatus, User user, int pageNum, int pageSize) {
         Specification<Complaint>specification;
 
