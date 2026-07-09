@@ -1,3 +1,49 @@
-<div>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
     <h1 th:text="${complaint.title}"></h1>
+    <p th:text="${complaint.description}"></p>
+    <p th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaint.complaintStatus.name(), '_', ' ')))}"></p>
+    <p th:text="${complaint.user.getUsername()}"></p>
+    <p th:text="${complaint.user.email}"></p>
+    <p th:text="${complaint.createdAt}"></p>
+    <p th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaint.complaintType.name(), '_', ' ')))}"></p>
+
+    <h3 th:text="${'Responses (' + complaint.responses.size() + ')'}"></h3>
+    <form sec:authorize="hasAnyRole('Admin', 'Professor')" method="post" th:action="@{${'/responses/respond/' + complaint.id}}">
+        <label for="description" class="form-label font-weight-bold text-dark mb-1" style="font-size: 0.95rem;"></label>
+        <textarea id="description" name="description" rows="5" class="form-control" placeholder="Response..."></textarea>
+
+        <div class="col-12 col-md-6 col-lg-2">
+            <label for="updatedComplaintStatus" class="form-label small fw-bold text-secondary mb-1">Status</label>
+            <select id="updatedComplaintStatus" name="updatedComplaintStatus" class="form-select">
+                <option th:each="complaintStatus : ${complaintStatuses}"
+                        th:value="${complaintStatus}"
+                        th:selected="${param.complaintStatus != null and param.complaintStatus[0] == complaintStatus.name()}"
+                        th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaintStatus.name(), '_', ' ')))}">
+                </option>
+            </select>
+        </div>
+
+        <button id="submit" class="btn btn-lg btn-primary btn-block w-100 mb-2" type="submit">Respond</button>
+
+        <th:block th:if="${error != null}">
+            <div class="alert alert-danger py-2 text-center mb-3 small" role="alert" th:text="${error}"></div>
+        </th:block>
+    </form>
+
+    <div th:each="response: ${complaint.responses}">
+        <div>
+            <p th:text="${response.description}"></p>
+            <p th:text="${response.updatedComplaintStatus}"></p>
+            <p th:text="${response.respondedOn}"></p>
+            <p th:text="${response.user.getUsername()}"></p>
+            <p th:text="${response.user.email}"></p>
+
+            <a th:href="@{'/responses/delete/{id}' (id=${response.id})}"
+                    sec:authorize="hasAnyRole('Admin', 'Professor')"
+                    type="submit">
+                Delete Response
+            </a>
+        </div>
+    </div>
 </div>
