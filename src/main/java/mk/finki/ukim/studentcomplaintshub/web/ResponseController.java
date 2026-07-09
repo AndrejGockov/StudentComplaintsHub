@@ -2,6 +2,7 @@ package mk.finki.ukim.studentcomplaintshub.web;
 
 import lombok.AllArgsConstructor;
 import mk.finki.ukim.studentcomplaintshub.model.domain.Complaint;
+import mk.finki.ukim.studentcomplaintshub.model.domain.Response;
 import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
@@ -66,7 +67,8 @@ public class ResponseController {
 
     @PostMapping("/delete/{id}")
     public String delete(@PathVariable Long id){
+        Response response = responseService.findById(id);
         responseService.deleteById(id);
-        return "redirect:/responses";
+        return "redirect:/complaints/" + response.getComplaint().getId();
     }
 }

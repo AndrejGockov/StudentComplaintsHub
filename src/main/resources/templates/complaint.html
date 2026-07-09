@@ -39,11 +39,11 @@
             <p th:text="${response.user.getUsername()}"></p>
             <p th:text="${response.user.email}"></p>
 
-            <a th:href="@{'/responses/delete/{id}' (id=${response.id})}"
-                    sec:authorize="hasAnyRole('Admin', 'Professor')"
-                    type="submit">
-                Delete Response
-            </a>
+            <form th:action="@{/responses/delete/{id}(id=${response.id})}" method="post"
+                  sec:authorize="hasAnyRole('Admin', 'Professor')"
+                  th:if="${#authentication.principal.id == response.user.id}">
+                <button type="submit" class="btn btn-link btn-sm text-danger p-0">Delete Response</button>
+            </form>
         </div>
     </div>
 </div>
