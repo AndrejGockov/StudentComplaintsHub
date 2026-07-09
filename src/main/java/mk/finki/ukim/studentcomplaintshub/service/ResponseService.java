@@ -5,6 +5,7 @@ import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -15,7 +16,7 @@ public interface ResponseService {
 
     Response create(Long complaintId, String description, ComplaintStatus updatedComplaintStatus, User user);
 
-    Response update(Response response);
+    Response update(Long id, String description, ComplaintStatus updatedComplaintStatus, User user);
 
     Response deleteById(Long id);
 

@@ -58,11 +58,12 @@ public class ResponseController {
 
     @PostMapping("/update/{id}")
     public String update(@PathVariable Long id,
-                         @RequestParam Long userId,
                          @RequestParam String description,
-                         @RequestParam ComplaintStatus updatedComplaintStatus){
-//        responseService.update();
-        return "redirect:/complaints/{id}";
+                         @RequestParam ComplaintStatus updatedComplaintStatus,
+                         @AuthenticationPrincipal User user){
+        Response response = responseService.findById(id);
+        responseService.update(id, description, updatedComplaintStatus, user);
+        return "redirect:/complaints/" + response.getComplaint().getId();
     }
 
     @PostMapping("/delete/{id}")

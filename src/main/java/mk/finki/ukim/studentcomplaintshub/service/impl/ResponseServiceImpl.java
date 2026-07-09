@@ -52,8 +52,22 @@ public class ResponseServiceImpl implements ResponseService {
     }
 
     @Override
-    public Response update(Response response) {
-        return null;
+    public Response update(Long id, String description, ComplaintStatus updatedComplaintStatus, User user) {
+        Response response = findById(id);
+
+        if (user.getId() != response.getUser().getId()) {
+            throw new InvalidArgumentsException();
+        }
+
+        if(description == null || description.isEmpty()) {
+            throw new InvalidArgumentsException();
+        }
+
+        response.setDescription(description);
+        response.setUpdatedComplaintStatus(updatedComplaintStatus);
+        complaintService.updateStatus(response.getComplaint().getId(), updatedComplaintStatus);
+
+        return responseRepository.save(response);
     }
 
     @Override
