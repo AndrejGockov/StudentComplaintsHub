@@ -18,8 +18,6 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 @RequestMapping({"/complaints"})
 public class ComplaintController {
-    private final UserService userService;
-    private final ResponseService responseService;
     private final ComplaintService complaintService;
 
     @GetMapping

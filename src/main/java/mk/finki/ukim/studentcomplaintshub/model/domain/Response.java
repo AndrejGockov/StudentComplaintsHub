@@ -6,6 +6,7 @@ import jakarta.persistence.OneToOne;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 
 import java.time.LocalDateTime;
@@ -22,6 +23,7 @@ public class Response extends BaseEntity {
     private ComplaintStatus updatedComplaintStatus;
 
     @ManyToOne
+    @ToString.Exclude
 //    @JoinColumn(name = "complaint_id", nullable = false, unique = true)
     private Complaint complaint;
 
