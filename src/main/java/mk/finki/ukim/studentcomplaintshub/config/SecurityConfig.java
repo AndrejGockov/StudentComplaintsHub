@@ -54,9 +54,11 @@ public class SecurityConfig {
                         .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/webjars/**")
                         .permitAll()
                         .requestMatchers("/admin/**").hasRole("Admin")
+                        // Only students can make complaints
                         .requestMatchers(HttpMethod.POST, "/complaints").hasRole("Student")
-                        .requestMatchers(HttpMethod.POST, "/complaints/respond/**").hasAnyRole("Professor", "Admin")
-                        .requestMatchers("/complaints/new-complaint", "/complaints/my").hasRole("Student")
+                        .requestMatchers("/complaints/new-complaint").hasRole("Student")
+                        // Only staff can make and view responses
+                        .requestMatchers(HttpMethod.POST, "/responses/**").hasAnyRole("Professor", "Admin")
                         .requestMatchers("/responses").hasAnyRole("Professor", "Admin")
                         .anyRequest()
                         .authenticated()

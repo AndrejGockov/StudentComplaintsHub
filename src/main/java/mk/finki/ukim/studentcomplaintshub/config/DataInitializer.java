@@ -3,26 +3,21 @@ package mk.finki.ukim.studentcomplaintshub.config;
 import jakarta.annotation.PostConstruct;
 import lombok.AllArgsConstructor;
 import mk.finki.ukim.studentcomplaintshub.model.domain.Complaint;
-import mk.finki.ukim.studentcomplaintshub.model.domain.Response;
 import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
 import mk.finki.ukim.studentcomplaintshub.model.enums.Role;
-import mk.finki.ukim.studentcomplaintshub.repository.ComplaintRepository;
-import mk.finki.ukim.studentcomplaintshub.repository.ResponseRepository;
 import mk.finki.ukim.studentcomplaintshub.service.ComplaintService;
+import mk.finki.ukim.studentcomplaintshub.service.ResponseService;
 import mk.finki.ukim.studentcomplaintshub.service.UserService;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
-
 @Component
 @AllArgsConstructor
-public class DataInitializer{
+public class DataInitializer {
     private final UserService userService;
-    private final ComplaintRepository complaintRepository;
     private final ComplaintService complaintService;
-    private final ResponseRepository responseRepository;
+    private final ResponseService responseService;
 
     @PostConstruct
     public void initData() {
@@ -51,83 +46,74 @@ public class DataInitializer{
         Complaint c10 = complaintService.create("Noisy construction during exams", "Construction noise outside made it hard to concentrate during the exam.", ComplaintType.ADMINISTRATIVE, student1.getId());
 
         // --- Responses to complaints ---
+
         // c1: single response, resolved by professor
-        responseRepository.save(new Response(
+        responseService.create(c1.getId(),
                 "Reviewed the exam. The grading was correct; points were miscounted on my end initially, but confirmed accurate on re-check.",
-                LocalDateTime.now().minusDays(18), ComplaintStatus.RESOLVED, c1, professor));
-        c1.setComplaintStatus(ComplaintStatus.RESOLVED);
-        complaintRepository.save(c1);
+                ComplaintStatus.RESOLVED, professor);
+        complaintService.updateStatus(c1.getId(), ComplaintStatus.RESOLVED);
 
         // c2: two responses - first moves to under investigation, second resolves it
-        responseRepository.save(new Response(
+        responseService.create(c2.getId(),
                 "Maintenance has been notified and a replacement projector is being sourced.",
-                LocalDateTime.now().minusDays(15), ComplaintStatus.UNDER_INVESTIGATION, c2, admin));
-        responseRepository.save(new Response(
+                ComplaintStatus.UNDER_INVESTIGATION, admin);
+        responseService.create(c2.getId(),
                 "New projector installed and tested. Issue resolved.",
-                LocalDateTime.now().minusDays(10), ComplaintStatus.RESOLVED, c2, admin));
-        c2.setComplaintStatus(ComplaintStatus.RESOLVED);
-        complaintRepository.save(c2);
+                ComplaintStatus.RESOLVED, admin);
+        complaintService.updateStatus(c2.getId(), ComplaintStatus.RESOLVED);
 
         // c3: single response, under investigation
-        responseRepository.save(new Response(
+        responseService.create(c3.getId(),
                 "Forwarded to the finance office; scholarship payments are being processed this week.",
-                LocalDateTime.now().minusDays(14), ComplaintStatus.UNDER_INVESTIGATION, c3, admin));
-        c3.setComplaintStatus(ComplaintStatus.UNDER_INVESTIGATION);
-        complaintRepository.save(c3);
+                ComplaintStatus.UNDER_INVESTIGATION, admin);
+        complaintService.updateStatus(c3.getId(), ComplaintStatus.UNDER_INVESTIGATION);
 
         // c4: single response, under investigation
-        responseRepository.save(new Response(
+        responseService.create(c4.getId(),
                 "Reviewing individual contribution logs submitted by group members.",
-                LocalDateTime.now().minusDays(13), ComplaintStatus.UNDER_INVESTIGATION, c4, professor));
-        c4.setComplaintStatus(ComplaintStatus.UNDER_INVESTIGATION);
-        complaintRepository.save(c4);
+                ComplaintStatus.UNDER_INVESTIGATION, professor);
+        complaintService.updateStatus(c4.getId(), ComplaintStatus.UNDER_INVESTIGATION);
 
         // c5: single response, under investigation
-        responseRepository.save(new Response(
+        responseService.create(c5.getId(),
                 "Case forwarded to the bursar's office for refund verification.",
-                LocalDateTime.now().minusDays(12), ComplaintStatus.UNDER_INVESTIGATION, c5, admin));
-        c5.setComplaintStatus(ComplaintStatus.UNDER_INVESTIGATION);
-        complaintRepository.save(c5);
+                ComplaintStatus.UNDER_INVESTIGATION, admin);
+        complaintService.updateStatus(c5.getId(), ComplaintStatus.UNDER_INVESTIGATION);
 
         // c6: single response, resolved
-        responseRepository.save(new Response(
+        responseService.create(c6.getId(),
                 "Exam schedule conflict confirmed and corrected. Updated schedule has been published.",
-                LocalDateTime.now().minusDays(9), ComplaintStatus.RESOLVED, c6, admin));
-        c6.setComplaintStatus(ComplaintStatus.RESOLVED);
-        complaintRepository.save(c6);
+                ComplaintStatus.RESOLVED, admin);
+        complaintService.updateStatus(c6.getId(), ComplaintStatus.RESOLVED);
 
         // c7: two responses - professor explains, then resolved
-        responseRepository.save(new Response(
+        responseService.create(c7.getId(),
                 "Apologies for the delay, I was traveling for a conference.",
-                LocalDateTime.now().minusDays(6), ComplaintStatus.UNDER_INVESTIGATION, c7, professor));
-        responseRepository.save(new Response(
+                ComplaintStatus.UNDER_INVESTIGATION, professor);
+        responseService.create(c7.getId(),
                 "Replied to all pending emails directly. Please check your inbox.",
-                LocalDateTime.now().minusDays(4), ComplaintStatus.RESOLVED, c7, professor));
-        c7.setComplaintStatus(ComplaintStatus.RESOLVED);
-        complaintRepository.save(c7);
+                ComplaintStatus.RESOLVED, professor);
+        complaintService.updateStatus(c7.getId(), ComplaintStatus.RESOLVED);
 
         // c8: two responses - investigated, then resolved
-        responseRepository.save(new Response(
+        responseService.create(c8.getId(),
                 "Access issue reported to the library IT desk for investigation.",
-                LocalDateTime.now().minusDays(7), ComplaintStatus.UNDER_INVESTIGATION, c8, admin));
-        responseRepository.save(new Response(
+                ComplaintStatus.UNDER_INVESTIGATION, admin);
+        responseService.create(c8.getId(),
                 "Card re-encoded and access restored. Please test and confirm.",
-                LocalDateTime.now().minusDays(6), ComplaintStatus.RESOLVED, c8, admin));
-        c8.setComplaintStatus(ComplaintStatus.RESOLVED);
-        complaintRepository.save(c8);
+                ComplaintStatus.RESOLVED, admin);
+        complaintService.updateStatus(c8.getId(), ComplaintStatus.RESOLVED);
 
         // c9: single response, resolved
-        responseRepository.save(new Response(
+        responseService.create(c9.getId(),
                 "Matter reviewed with both parties. Warning issued and situation resolved.",
-                LocalDateTime.now().minusDays(3), ComplaintStatus.RESOLVED, c9, admin));
-        c9.setComplaintStatus(ComplaintStatus.RESOLVED);
-        complaintRepository.save(c9);
+                ComplaintStatus.RESOLVED, admin);
+        complaintService.updateStatus(c9.getId(), ComplaintStatus.RESOLVED);
 
         // c10: single response, under investigation
-        responseRepository.save(new Response(
+        responseService.create(c10.getId(),
                 "Facilities has been notified about the construction noise complaint. Reviewing options to reduce disruption during exam periods.",
-                LocalDateTime.now().minusDays(1), ComplaintStatus.UNDER_INVESTIGATION, c10, admin));
-        c10.setComplaintStatus(ComplaintStatus.UNDER_INVESTIGATION);
-        complaintRepository.save(c10);
+                ComplaintStatus.UNDER_INVESTIGATION, admin);
+        complaintService.updateStatus(c10.getId(), ComplaintStatus.UNDER_INVESTIGATION);
     }
 }
