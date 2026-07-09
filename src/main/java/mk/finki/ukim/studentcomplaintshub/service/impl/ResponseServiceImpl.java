@@ -6,8 +6,8 @@ import mk.finki.ukim.studentcomplaintshub.model.domain.Response;
 import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
+import mk.finki.ukim.studentcomplaintshub.model.exceptions.InvalidArgumentsException;
 import mk.finki.ukim.studentcomplaintshub.model.exceptions.ResponseNotByIdException;
-import mk.finki.ukim.studentcomplaintshub.repository.ComplaintRepository;
 import mk.finki.ukim.studentcomplaintshub.repository.ResponseRepository;
 import mk.finki.ukim.studentcomplaintshub.service.ComplaintService;
 import mk.finki.ukim.studentcomplaintshub.service.ResponseService;
@@ -15,7 +15,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -42,9 +41,13 @@ public class ResponseServiceImpl implements ResponseService {
     }
 
     @Override
-    public Response create(String description, LocalDateTime respondedOn, ComplaintStatus updatedComplaintStatus, Long complaintId, User user) {
+    public Response create(Long complaintId, String description, ComplaintStatus updatedComplaintStatus, User user) {
+        if(description == null || description.isEmpty()) {
+            throw new InvalidArgumentsException();
+        }
+
         Complaint complaint = complaintService.findById(complaintId);
-        Response response = new Response(description, respondedOn, updatedComplaintStatus, complaint, user);
+        Response response = new Response(description, LocalDateTime.now(), updatedComplaintStatus, complaint, user);
         return responseRepository.save(response);
     }
 

@@ -1,13 +1,11 @@
 package mk.finki.ukim.studentcomplaintshub.service;
 
-import mk.finki.ukim.studentcomplaintshub.model.domain.Complaint;
 import mk.finki.ukim.studentcomplaintshub.model.domain.Response;
 import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
 import org.springframework.data.domain.Page;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ResponseService {
@@ -15,7 +13,7 @@ public interface ResponseService {
 
     Response findById(Long id);
 
-    Response create(String description, LocalDateTime respondedOn, ComplaintStatus updatedComplaintStatus, Long complaintId, User user);
+    Response create(Long complaintId, String description, ComplaintStatus updatedComplaintStatus, User user);
 
     Response update(Response response);
 

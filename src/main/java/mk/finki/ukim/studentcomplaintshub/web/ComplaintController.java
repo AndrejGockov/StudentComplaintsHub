@@ -19,8 +19,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping({"/complaints"})
 public class ComplaintController {
     private final UserService userService;
-    private final ComplaintService complaintService;
     private final ResponseService responseService;
+    private final ComplaintService complaintService;
 
     @GetMapping
     public String listAll(@RequestParam(required = false) String title,
@@ -44,6 +44,7 @@ public class ComplaintController {
                                     Model model) {
         model.addAttribute("bodyContent", "complaint");
         model.addAttribute("complaint", complaintService.findById(id));
+        model.addAttribute("complaintStatuses", ComplaintStatus.values());
         return "master-template";
     }
 
@@ -63,14 +64,6 @@ public class ComplaintController {
                          @AuthenticationPrincipal User user) {
         complaintService.create(title, description, complaintType, user.getId());
         System.out.println(complaintService.listAll());
-        return "redirect:/";
-    }
-
-    // When a teacher/admin responds to a students complaints
-    @PreAuthorize("hasAnyRole('Professor', 'Admin')")
-    @PostMapping("/respond/{id}")
-    public String respond(@PathVariable Long id) {
-
         return "redirect:/complaints";
     }
 
@@ -78,6 +71,6 @@ public class ComplaintController {
     @PostMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         complaintService.deleteById(id);
-        return "redirect:/";
+        return "redirect:/complaints";
     }
 }

@@ -1,26 +1,27 @@
 package mk.finki.ukim.studentcomplaintshub.web;
 
 import lombok.AllArgsConstructor;
+import mk.finki.ukim.studentcomplaintshub.model.domain.Complaint;
 import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
 import mk.finki.ukim.studentcomplaintshub.service.ComplaintService;
 import mk.finki.ukim.studentcomplaintshub.service.ResponseService;
 import mk.finki.ukim.studentcomplaintshub.service.UserService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @AllArgsConstructor
 @RequestMapping({"/responses"})
 public class ResponseController {
     private final UserService userService;
-    private final ComplaintService complaintService;
     private final ResponseService responseService;
+    private final ComplaintService complaintService;
 
     @GetMapping
     public String listAll(@RequestParam(required = false) String complaintTitle,
@@ -35,5 +36,37 @@ public class ResponseController {
         model.addAttribute("complaintStatuses", ComplaintStatus.values());
 
         return "master-template";
+    }
+
+    // When a teacher/admin responds to a students complaints
+    @PreAuthorize("hasAnyRole('Professor', 'Admin')")
+    @PostMapping("/respond/{id}")
+    public String create(@PathVariable Long id,
+                         @RequestParam String description,
+                         @RequestParam ComplaintStatus updatedComplaintStatus,
+                         @AuthenticationPrincipal User user,
+                         RedirectAttributes redirectAttributes) {
+        try {
+            responseService.create(id, description, updatedComplaintStatus, user);
+            complaintService.updateStatus(id, updatedComplaintStatus);
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/complaints/{id}";
+    }
+
+    @PostMapping("/update/{id}")
+    public String update(@PathVariable Long id,
+                         @RequestParam Long userId,
+                         @RequestParam String description,
+                         @RequestParam ComplaintStatus updatedComplaintStatus){
+//        responseService.update();
+        return "redirect:/complaints/{id}";
+    }
+
+    @PostMapping("/delete/{id}")
+    public String delete(@PathVariable Long id){
+        responseService.deleteById(id);
+        return "redirect:/responses";
     }
 }
