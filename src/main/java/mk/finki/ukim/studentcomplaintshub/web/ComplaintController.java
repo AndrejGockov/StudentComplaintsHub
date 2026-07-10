@@ -1,9 +1,11 @@
 package mk.finki.ukim.studentcomplaintshub.web;
 
 import lombok.AllArgsConstructor;
+import mk.finki.ukim.studentcomplaintshub.model.domain.Complaint;
 import mk.finki.ukim.studentcomplaintshub.model.domain.User;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintStatus;
 import mk.finki.ukim.studentcomplaintshub.model.enums.ComplaintType;
+import mk.finki.ukim.studentcomplaintshub.model.enums.Role;
 import mk.finki.ukim.studentcomplaintshub.repository.ComplaintRepository;
 import mk.finki.ukim.studentcomplaintshub.service.ComplaintService;
 import mk.finki.ukim.studentcomplaintshub.service.ResponseService;
@@ -39,9 +41,18 @@ public class ComplaintController {
 
     @GetMapping("/{id}")
     public String findComplaintById(@PathVariable Long id,
+                                    @AuthenticationPrincipal User user,
                                     Model model) {
+        Complaint complaint = complaintService.findById(id);
+
+        // Students can only access their own complaints
+        if(user.getRole().equals(Role.Student)
+                && user.getId() != complaint.getUser().getId()){
+            return "redirect:/access_denied";
+        }
+
         model.addAttribute("bodyContent", "complaint");
-        model.addAttribute("complaint", complaintService.findById(id));
+        model.addAttribute("complaint", complaint);
         model.addAttribute("complaintStatuses", ComplaintStatus.values());
         return "master-template";
     }
