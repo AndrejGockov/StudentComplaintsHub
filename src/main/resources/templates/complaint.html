@@ -1,49 +1,200 @@
-<div xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+     class="container py-4 mx-auto" style="max-width: 1000px;">
 
-    <h1 th:text="${complaint.title}"></h1>
-    <p th:text="${complaint.description}"></p>
-    <p th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaint.complaintStatus.name(), '_', ' ')))}"></p>
-    <p th:text="${complaint.user.getUsername()}"></p>
-    <p th:text="${complaint.user.email}"></p>
-    <p th:text="${complaint.createdAt}"></p>
-    <p th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaint.complaintType.name(), '_', ' ')))}"></p>
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a th:href="@{/complaints}" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill shadow-sm">
+            <i class="fa-solid fa-arrow-left"></i> Back to Complaints
+        </a>
+    </div>
 
-    <h3 th:text="${'Responses (' + complaint.responses.size() + ')'}"></h3>
-    <form sec:authorize="hasAnyRole('Admin', 'Professor')" method="post" th:action="@{${'/responses/respond/' + complaint.id}}">
-        <label for="description" class="form-label font-weight-bold text-dark mb-1" style="font-size: 0.95rem;"></label>
-        <textarea id="description" name="description" rows="5" class="form-control" placeholder="Response..."></textarea>
+    <!-- Complaint -->
+    <div class="card shadow-sm border border-secondary-subtle bg-white mb-5" style="border-radius: 10px;">
+        <div class="card-body p-4">
+            <div class="d-flex flex-sm-row flex-column justify-content-between align-items-sm-start align-items-start gap-3 mb-3">
+                <div>
+                    <!-- Post Title -->
+                    <h1 class="h3 fw-bold text-dark mb-1" th:text="${complaint.title}">Complaint Title</h1>
 
-        <div class="col-12 col-md-6 col-lg-2">
-            <label for="updatedComplaintStatus" class="form-label small fw-bold text-secondary mb-1">Status</label>
-            <select id="updatedComplaintStatus" name="updatedComplaintStatus" class="form-select">
-                <option th:each="complaintStatus : ${complaintStatuses}"
-                        th:value="${complaintStatus}"
-                        th:selected="${param.complaintStatus != null and param.complaintStatus[0] == complaintStatus.name()}"
-                        th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaintStatus.name(), '_', ' ')))}">
-                </option>
-            </select>
-        </div>
+                    <!-- Student Author Byline -->
+                    <div class="text-secondary small d-inline-flex flex-wrap align-items-center gap-2">
+                        <span class="fw-semibold text-dark">
+                            <i class="fa-solid fa-user-graduate text-muted expedi-1"></i>
+                            <span th:text="${complaint.user?.username}">Username</span>
+                        </span>
+                        <span class="text-muted d-none d-sm-inline">•</span>
+                        <span class="text-muted">
+                            <i class="fa-regular fa-envelope me-1"></i>
+                            <span th:text="${complaint.user?.email}">user@example.com</span>
+                        </span>
+                    </div>
+                </div>
 
-        <button id="submit" class="btn btn-lg btn-primary btn-block w-100 mb-2" type="submit">Respond</button>
+                <!-- Calendar Timestamp -->
+                <div class="text-muted small d-inline-flex align-items-center gap-1 pt-1">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <span th:text="${#temporals.format(complaint.createdAt, 'dd MMM yyyy, HH:mm')}">Date</span>
+                </div>
+            </div>
 
-        <th:block th:if="${error != null}">
-            <div class="alert alert-danger py-2 text-center mb-3 small" role="alert" th:text="${error}"></div>
-        </th:block>
-    </form>
+            <!-- Badges -->
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <span class="badge bg-primary-subtle text-primary px-3 py-1.5 rounded-pill fw-semibold small"
+                      th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaint.complaintType.name(), '_', ' ')))}">Category</span>
+                <span class="badge px-3 py-1.5 rounded-pill fw-semibold small"
+                      th:classappend="${complaint.complaintStatus.name() == 'PENDING' ? 'bg-warning-subtle text-warning' :
+                                       (complaint.complaintStatus.name() == 'UNDER_INVESTIGATION' ? 'bg-danger-subtle text-danger' :
+                                       (complaint.complaintStatus.name() == 'RESOLVED' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'))}"
+                      th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaint.complaintStatus.name(), '_', ' ')))}">Status</span>
+            </div>
 
-    <div th:each="response: ${complaint.responses}">
-        <div>
-            <p th:text="${response.description}"></p>
-            <p th:text="${response.updatedComplaintStatus}"></p>
-            <p th:text="${response.respondedOn}"></p>
-            <p th:text="${response.user.getUsername()}"></p>
-            <p th:text="${response.user.email}"></p>
+            <!-- Description Body -->
+            <p class="card-text text-dark opacity-90 mb-1" style="white-space: pre-line; line-height: 1.7; font-size: 1.1rem; letter-spacing: -0.1px;" th:text="${complaint.description}">Description Text</p>
 
-            <form th:action="@{/responses/delete/{id}(id=${response.id})}" method="post"
-                  sec:authorize="hasAnyRole('Admin', 'Professor')"
-                  th:if="${#authentication.principal.id == response.user.id}">
-                <button type="submit" class="btn btn-link btn-sm text-danger p-0">Delete Response</button>
-            </form>
         </div>
     </div>
+
+    <!-- Responses Header -->
+    <div class="mb-4">
+        <h2 class="h4 fw-bold text-dark mb-2" th:text="${'Responses (' + complaint.responses.size() + ')'}">Responses (0)</h2>
+        <hr class="text-secondary opacity-25 my-0" style="height: 1px;">
+    </div>
+
+    <!-- Response form -->
+    <div sec:authorize="hasAnyRole('Admin', 'Professor')" class="mb-5 px-1">
+        <form id="respond-form" method="post" th:action="@{/responses/respond/{id}(id=${complaint.id})}" class="row g-3">
+            <div class="col-12">
+                <label for="description" class="form-label small fw-semibold text-secondary mb-1">Response</label>
+                <textarea id="description" name="description" rows="3" class="form-control" placeholder="Write the response..." required="required"></textarea>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-3">
+                <label for="updatedComplaintStatus" class="form-label small fw-semibold text-secondary mb-1">Status</label>
+                <select id="updatedComplaintStatus" name="updatedComplaintStatus" class="form-select form-select-sm">
+                    <option th:each="complaintStatus : ${complaintStatuses}"
+                            th:value="${complaintStatus}"
+                            th:selected="${complaintStatus == complaint.complaintStatus}"
+                            th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaintStatus.name(), '_', ' ')))}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-12 mt-3">
+                <button id="submit" class="btn btn-primary px-4 py-2 shadow-sm d-inline-flex align-items-center gap-2" type="submit">
+                    Respond
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Responses -->
+    <div class="row g-3">
+        <div class="col-12" th:each="response: ${complaint.responses}">
+
+            <!-- Responses Box -->
+            <div class="card h-100 shadow-sm border border-secondary-subtle bg-white" style="border-radius: 10px;">
+                <div class="card-body p-4">
+
+                    <!-- Header -->
+                    <div class="d-flex flex-sm-row flex-column justify-content-between align-items-sm-baseline align-items-start gap-2 mb-2">
+                        <div class="text-muted small d-inline-flex align-items-center gap-1">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            <span th:text="${#temporals.format(response.respondedOn, 'dd MMM yyyy, HH:mm')}">Date</span>
+                        </div>
+                        <div th:if="${#authentication.principal.id == response.user?.id}" sec:authorize="hasAnyRole('Admin', 'Professor')" class="d-inline-flex align-items-center gap-2 small">
+                            <button type="button" class="btn btn-link text-decoration-none btn-sm p-0 fw-semibold" data-bs-toggle="modal" th:data-bs-target="${'#editModal' + response.id}">
+                                <i class="fa-regular fa-pen-to-square"></i> Edit
+                            </button>
+                            <span class="text-muted">|</span>
+                            <button type="button" class="btn btn-link text-decoration-none btn-sm text-danger p-0 fw-semibold" data-bs-toggle="modal" th:data-bs-target="${'#deleteModal' + response.id}">
+                                <i class="fa-regular fa-trash-can"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Badge -->
+                    <div class="mb-3">
+                        <span class="badge small bg-secondary-subtle text-secondary px-2.5 py-1 rounded-pill fw-medium">
+                            Set Status to: <span th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(response.updatedComplaintStatus.name(), '_', ' ')))}">Status</span>
+                        </span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="card-text text-secondary mb-3" style="white-space: pre-line; line-height: 1.6;" th:text="${response.description}">Response description...</p>
+
+                    <!-- Staff Data -->
+                    <div class="mt-3 pt-3 border-top bg-light p-3 rounded-3 border-0">
+                        <div class="d-flex flex-sm-row flex-column justify-content-between align-items-sm-center align-items-start gap-2 small">
+                            <div class="text-dark fw-semibold d-inline-flex align-items-center gap-1">
+                                <i class="fa-solid fa-user-tie text-muted"></i>
+                                <span th:text="${response.user.username}">Responder Name</span>
+                            </div>
+                            <div class="text-secondary d-inline-flex align-items-center gap-1">
+                                <i class="fa-regular fa-envelope text-muted"></i>
+                                <span th:text="${response.user.email}">responder@example.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Edit Window -->
+            <div class="modal" th:id="${'editModal' + response.id}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content border-0 shadow">
+                        <form th:action="@{/responses/update/{id}(id=${response.id})}" method="post">
+                            <div class="modal-header border-bottom-0 pt-4 px-4">
+                                <h5 class="modal-title fw-bold text-dark">Edit Response</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body px-4 pb-0">
+                                <div class="mb-3">
+                                    <label th:for="${'editDescription' + response.id}" class="form-label small fw-bold text-secondary mb-1">Response Description</label>
+                                    <textarea th:id="${'editDescription' + response.id}" name="description" rows="5" class="form-control" th:text="${response.description}" required="required"></textarea>
+                                </div>
+                                <div class="mb-2">
+                                    <label th:for="${'editStatus' + response.id}" class="form-label small fw-bold text-secondary mb-1">Status Alignment</label>
+                                    <select th:id="${'editStatus' + response.id}" name="updatedComplaintStatus" class="form-select">
+                                        <option th:each="complaintStatus : ${complaintStatuses}"
+                                                th:value="${complaintStatus}"
+                                                th:selected="${complaintStatus == response.updatedComplaintStatus}"
+                                                th:text="${#strings.capitalizeWords(#strings.toLowerCase(#strings.replace(complaintStatus.name(), '_', ' ')))}">
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="modal-footer border-top-0 p-4 gap-2">
+                                <button type="button" class="btn btn-sm btn-secondary px-3 py-2 rounded-3" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-sm btn-primary px-3 py-2 rounded-3 shadow-sm">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete confirmation -->
+            <div class="modal" th:id="${'deleteModal' + response.id}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-sm">
+                    <div class="modal-content border-0 shadow">
+                        <div class="modal-header border-bottom-0 pt-4 px-4">
+                            <h5 class="modal-title fw-bold text-dark">Delete Response</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body px-4 pb-2">
+                            <p class="text-secondary small mb-0">Are you sure you want to permanently delete this response? This action cannot be undone.</p>
+                        </div>
+                        <div class="modal-footer border-top-0 p-4 gap-2 d-flex justify-content-end">
+                            <button type="button" class="btn btn-sm btn-secondary px-3 py-2 rounded-3" data-bs-dismiss="modal">Cancel</button>
+                            <form th:action="@{/responses/delete/{id}(id=${response.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger px-3 py-2 rounded-3 shadow-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
 </div>
