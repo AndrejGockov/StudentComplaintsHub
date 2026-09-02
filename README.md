@@ -1,4 +1,6 @@
-# Student$\color{#0d6efd}{\textsf{Complaints}}$Hub
+<h1 >
+    Student<span style="color: #0d6efd;">Complaints</span>Hub
+</h1>
 
 StudentComplaintsHub is a college complaint platform built using <strong>Spring Boot</strong>.<br/>
 Students can make complaints to college staff based on the type of problem they are having. <br/>
